@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة المزارع التفاعلية</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #cce7c0;
+    margin: 0;
+    padding: 0;
+  }
+  .map, .farm, .animals, .harbor, .mines {
+    display: none;
+    padding: 20px;
+  }
+  .active { display: block; }
+  .tile {
+    background-color: #fff;
+    border: 2px solid #8bc34a;
+    border-radius: 15px;
+    text-align: center;
+    padding: 20px;
+    margin: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: inline-block;
+  }
+  .tile:hover { transform: scale(1.05); }
+  .tile img { width: 80px; height: 80px; }
+  h1 { text-align: center; color: #4caf50; }
+</style>
+</head>
+<body>
+
+<h1>لعبة المزارع التفاعلية</h1>
+
+<!-- الخريطة الرئيسية -->
+<div class="map active" id="map">
+  <div class="tile" onclick="showSection('farm')">
+    <h3>بداية اللعبة</h3>
+    <img src="https://i.imgur.com/6rkqv1G.png" alt="Farm Start">
+  </div>
+  <div class="tile" onclick="showSection('animals')">
+    <h3>مزرعة الحيوانات</h3>
+    <img src="https://i.imgur.com/Ou5Jp5l.png" alt="Animals">
+  </div>
+  <div class="tile" onclick="showSection('harbor')">
+    <h3>الميناء والبواخر</h3>
+    <img src="https://i.imgur.com/Mf1VvKk.png" alt="Ship">
+  </div>
+  <div class="tile" onclick="showSection('mines')">
+    <h3>المناجم والجواهر</h3>
+    <img src="https://i.imgur.com/1GZ6Q6l.png" alt="Mines">
+  </div>
+</div>
+
+<!-- مناطق اللعبة -->
+<div class="farm" id="farm">
+  <h2>مزرعتك الأولى</h2>
+  <p>ابدأ بزرع المحاصيل وجمع النقود!</p>
+  <button onclick="backToMap()">العودة للخريطة</button>
+</div>
+
+<div class="animals" id="animals">
+  <h2>مزرعة الحيوانات</h2>
+  <p>3 دجاجات مجانية وأكل مجاني.</p>
+  <button onclick="backToMap()">العودة للخريطة</button>
+</div>
+
+<div class="harbor" id="harbor">
+  <h2>الميناء والبواخر</h2>
+  <p>3 أماكن بواخر وباخرة مجانية.</p>
+  <button onclick="backToMap()">العودة للخريطة</button>
+</div>
+
+<div class="mines" id="mines">
+  <h2>المناجم والجواهر</h2>
+  <p>افتح المناجم لجمع الجواهر وشراء النقود عند الحاجة.</p>
+  <button onclick="backToMap()">العودة للخريطة</button>
+</div>
+
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.map, .farm, .animals, .harbor, .mines').forEach(el => el.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+}
+function backToMap() {
+  document.querySelectorAll('.map, .farm, .animals, .harbor, .mines').forEach(el => el.classList.remove('active'));
+  document.getElementById('map').classList.add('active');
+}
+</script>
+
+</body>
+</html>
